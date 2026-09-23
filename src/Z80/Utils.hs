@@ -36,6 +36,9 @@ wordBytes w = (lo, hi)
 setZ :: Z80ASM
 setZ = cp A
 
+unsetC :: Z80ASM
+unsetC = Z80.or A
+
 clearA :: Z80ASM
 clearA = Z80.xor A
 
