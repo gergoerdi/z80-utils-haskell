@@ -127,4 +127,5 @@ standardFwd = mdo
         rl C
         rl B
         jr eliasLoop
-    ret
+
+    pure ()
