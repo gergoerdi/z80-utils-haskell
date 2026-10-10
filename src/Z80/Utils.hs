@@ -19,6 +19,11 @@ skipped body = skippable \end -> do
     jp end
     body
 
+outVia :: (Load a b, InOut a port) => a -> port -> b -> Z80ASM
+outVia reg port val = do
+    ld reg val
+    out port reg
+
 dw :: [Word16] -> Z80ASM
 dw = db . concatMap toBytes
   where
