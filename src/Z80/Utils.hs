@@ -89,3 +89,10 @@ whenFlag f = unlessFlag (flipCond f)
 
 saveStack :: (Stack reg) => reg -> Z80 a -> Z80 a
 saveStack reg body = push reg *> body <* pop reg
+
+align :: Location -> Z80ASM
+align loc = do
+    current <- label
+    case current `mod` loc of
+        0 -> pure ()
+        n -> resb $ loc - n
