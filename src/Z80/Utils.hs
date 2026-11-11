@@ -6,6 +6,8 @@ import Z80
 import Data.Word
 import Data.Bits
 import Data.Char
+import Text.Printf
+import Control.Monad
 
 skippable :: (Location -> Z80 a) -> Z80 a
 skippable body = do
@@ -96,3 +98,10 @@ align loc = do
     case current `mod` loc of
         0 -> pure ()
         n -> resb $ loc - n
+
+orig :: Location -> Z80ASM
+orig loc = do
+    current <- label
+    unless (current <= loc) $ error $
+      printf "orig: already beyond target location\ncurrent: %04x\ntarget: %04x" current loc
+    resb $ loc - current
