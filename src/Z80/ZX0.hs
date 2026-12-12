@@ -65,7 +65,9 @@ standardBack = mdo
             dec HL
             rla
         jr C eliasBacktrack
-    ret
+        ret
+
+    pure ()
 
 -- | `HL`: source address
 --   `DE`: destination address
