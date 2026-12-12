@@ -1,4 +1,4 @@
-resolver: lts-21.0
+resolver: lts-24.46
 
 packages:
   - ./import/z80-assembler-haskell
