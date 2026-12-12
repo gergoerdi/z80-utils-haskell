@@ -4,3 +4,6 @@
 [submodule "import/z80-assembler-haskell"]
 	path = import/z80-assembler-haskell
 	url = https://github.com/gergoerdi/z80-assembler-haskell.git
+[submodule "import/salvador"]
+	path = import/salvador
+	url = https://github.com/emmanuel-marty/salvador.git

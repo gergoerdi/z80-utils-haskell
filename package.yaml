@@ -28,7 +28,16 @@ default-extensions:
 
 library:
   source-dirs: src
+  verbatim:
+    include-dirs: import/salvador/src/libdivsufsort/include
   c-sources:
     - import/ZX0/src/compress.c
     - import/ZX0/src/optimize.c
     - import/ZX0/src/memory.c
+
+    - import/salvador/src/shrink.c
+    - import/salvador/src/matchfinder.c
+    - import/salvador/src/libdivsufsort/lib/sssort.c
+    - import/salvador/src/libdivsufsort/lib/divsufsort_utils.c
+    - import/salvador/src/libdivsufsort/lib/trsort.c
+    - import/salvador/src/libdivsufsort/lib/divsufsort.c
