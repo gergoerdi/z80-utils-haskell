@@ -4,26 +4,27 @@ module Z80.ZX0.Salvador where
 import Foreign.Ptr
 import Foreign.C.Types
 import Foreign.Marshal.Alloc
--- import Foreign.Storable
 import qualified Data.ByteString as BS
 import Data.Word
 import Control.Monad
 
+#include "libsalvador.h"
+
 data SalvadorStats
 
-type SalvadorProgress = CLLong -> CLLong -> IO ()
+type CProgress = CLLong -> CLLong -> IO ()
 
 foreign import ccall safe "salvador_compress"
     c_salvador_compress
-        :: Ptr CChar                  -- Input data
-        -> Ptr CChar                  -- Output buffer
-        -> CSize                      -- Input size
-        -> CSize                      -- Output buffer capacity
-        -> CUInt                      -- Flags
-        -> CSize                      -- Maximum offset
-        -> CSize                      -- Dictionary size
-        -> FunPtr SalvadorProgress   -- Progress callback
-        -> Ptr SalvadorStats          -- Statistics
+        :: Ptr CChar          -- Input data
+        -> Ptr CChar          -- Output buffer
+        -> CSize              -- Input size
+        -> CSize              -- Output buffer capacity
+        -> CUInt              -- Flags
+        -> CSize              -- Maximum offset
+        -> CSize              -- Dictionary size
+        -> FunPtr CProgress   -- Progress callback
+        -> Ptr SalvadorStats  -- Statistics
         -> IO CSize
 
 foreign import ccall unsafe "salvador_get_max_compressed_size"
@@ -50,10 +51,9 @@ salvadorCompress backward inverted maxOffset bs =
                 ioError $ userError "salvador_compress failed"
             BS.packCStringLen (buf, fromIntegral resultLen)
   where
-    -- TODO: use hsc2hs for these, from `libsalvador.h`
     flags = sum
-        [ if backward then 2 else 0
-        , if inverted then 1 else 0
+        [ if backward then (#const FLG_IS_BACKWARD) else 0
+        , if inverted then (#const FLG_IS_INVERTED) else 0
         ]
 
 compressForward :: BS.ByteString -> IO BS.ByteString

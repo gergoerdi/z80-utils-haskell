@@ -29,7 +29,7 @@ default-extensions:
 library:
   source-dirs: src
   verbatim:
-    include-dirs: import/salvador/src/libdivsufsort/include
+    include-dirs: import/salvador/src/libdivsufsort/include, import/salvador/src
   c-sources:
     - import/ZX0/src/compress.c
     - import/ZX0/src/optimize.c
