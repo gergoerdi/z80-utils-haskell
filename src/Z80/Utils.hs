@@ -26,6 +26,16 @@ outVia reg port val = do
     ld reg val
     out port reg
 
+incVia, decVia :: (Inc a, Load a b, Load b a) => a -> b -> Z80ASM
+incVia reg addr = do
+    ld reg addr
+    inc reg
+    ld addr reg
+decVia reg addr = do
+    ld reg addr
+    inc reg
+    ld addr reg
+
 dw :: [Word16] -> Z80ASM
 dw = db . concatMap toBytes
   where
